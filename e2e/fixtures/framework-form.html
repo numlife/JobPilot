@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>JobPilot 框架表单测试</title>
+    <style>
+      body {
+        font-family: -apple-system, 'Segoe UI', sans-serif;
+        margin: 24px;
+        color: #0f172a;
+      }
+      form {
+        max-width: 640px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      h2 {
+        font-size: 15px;
+        margin-top: 24px;
+      }
+      label {
+        display: block;
+        margin-top: 12px;
+        font-size: 13px;
+        color: #334155;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        height: 34px;
+        margin-top: 4px;
+        padding: 0 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      textarea {
+        height: 72px;
+        padding: 8px;
+      }
+      .row {
+        display: flex;
+        gap: 16px;
+      }
+      .row > div {
+        flex: 1;
+      }
+      .echo {
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+        color: #2563eb;
+      }
+      .combobox {
+        margin-top: 4px;
+        height: 34px;
+        line-height: 34px;
+        padding: 0 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      #cityList {
+        list-style: none;
+        margin: 4px 0 0;
+        padding: 4px;
+        width: 220px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 4px 12px rgb(15 23 42 / 12%);
+      }
+      #cityList li {
+        padding: 6px 8px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      #cityList li:hover {
+        background: #eff6ff;
+      }
+      .editable {
+        min-height: 48px;
+        margin-top: 4px;
+        padding: 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>框架表单测试</h1>
+    <form id="frameworkForm">
+      <h2>基本信息</h2>
+
+      <div class="row">
+        <div>
+          <label for="plainName">姓名</label>
+          <input id="plainName" name="plainName" autocomplete="name" />
+        </div>
+        <div>
+          <label for="plainPhone">手机号</label>
+          <input id="plainPhone" name="plainPhone" type="tel" autocomplete="tel" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="plainEmail">邮箱</label>
+          <input id="plainEmail" name="plainEmail" type="email" autocomplete="email" />
+        </div>
+        <div>
+          <label for="plainBirth">出生日期</label>
+          <input id="plainBirth" name="plainBirth" type="date" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="reactName">React 姓名</label>
+          <input id="reactName" name="reactName" />
+          <span class="echo" id="reactEcho"></span>
+        </div>
+        <div>
+          <label for="vueEmail">Vue 邮箱</label>
+          <input id="vueEmail" name="vueEmail" />
+          <span class="echo" id="vueEcho"></span>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>性别</legend>
+        <label><input type="radio" name="gender" value="male" style="width: auto" />男</label>
+        <label><input type="radio" name="gender" value="female" style="width: auto" />女</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>到岗时间</legend>
+        <label><input type="checkbox" name="arrival" value="now" style="width: auto" />立即</label>
+        <label
+          ><input type="checkbox" name="arrival" value="month" style="width: auto" />一个月内</label
+        >
+      </fieldset>
+
+      <h2>教育经历</h2>
+      <label for="plainDegree">最高学历</label>
+      <select id="plainDegree" name="plainDegree">
+        <option value="">请选择</option>
+        <option value="bachelor">本科</option>
+        <option value="master">硕士</option>
+        <option value="phd">博士</option>
+      </select>
+
+      <h2>补充信息</h2>
+      <label for="plainIntro">自我评价</label>
+      <textarea id="plainIntro" name="plainIntro" maxlength="300"></textarea>
+
+      <label for="plainBio">项目亮点</label>
+      <div id="plainBio" class="editable" contenteditable="true"></div>
+
+      <div id="shadowHost"></div>
+
+      <h2>求职意向</h2>
+      <label for="customCity">期望城市</label>
+      <div id="customCity" class="combobox" role="combobox" tabindex="0" aria-controls="cityList">
+        请选择城市
+      </div>
+
+      <h2>其他</h2>
+      <label for="brokenSelect">备注选项</label>
+      <select id="brokenSelect" name="brokenSelect">
+        <option value="a">A</option>
+      </select>
+
+      <label for="loginPassword">登录密码</label>
+      <input id="loginPassword" name="loginPassword" type="password" />
+
+      <label for="captcha">图形验证码</label>
+      <input id="captcha" name="captcha" autocomplete="off" />
+
+      <p style="margin-top: 20px">
+        <button type="submit" id="submitButton">提交申请</button>
+      </p>
+    </form>
+
+    <script>
+      // 提交计数器：E2E 断言填写过程绝不触发表单提交。
+      window.__submits = 0;
+      document.getElementById('frameworkForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        window.__submits += 1;
+      });
+
+      // 模拟 React 受控 input：实例上的 setter 同步 _valueTracker。
+      (function simulateReact() {
+        const input = document.getElementById('reactName');
+        const descriptor = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), 'value');
+        let tracker = '';
+        Object.defineProperty(input, 'value', {
+          configurable: true,
+          get() {
+            return descriptor.get.call(this);
+          },
+          set(next) {
+            descriptor.set.call(this, next);
+            tracker = next;
+          },
+        });
+        input._valueTracker = {
+          setValue(value) {
+            tracker = value;
+          },
+        };
+        input.addEventListener('input', () => {
+          if (tracker !== input.value) {
+            tracker = input.value;
+            document.getElementById('reactEcho').textContent = input.value;
+          }
+        });
+      })();
+
+      // 模拟 Vue v-model：只监听 input 事件。
+      (function simulateVue() {
+        const input = document.getElementById('vueEmail');
+        input.addEventListener('input', () => {
+          document.getElementById('vueEcho').textContent = input.value;
+        });
+      })();
+
+      // 自定义下拉：点击后把选项挂到 body。
+      (function simulateCustomSelect() {
+        const trigger = document.getElementById('customCity');
+        trigger.addEventListener('click', () => {
+          if (document.getElementById('cityList') !== null) {
+            return;
+          }
+          const list = document.createElement('ul');
+          list.id = 'cityList';
+          list.innerHTML =
+            '<li role="option" data-value="hangzhou">杭州</li>' +
+            '<li role="option" data-value="shanghai">上海</li>';
+          for (const item of Array.from(list.querySelectorAll('[role="option"]'))) {
+            item.addEventListener('click', () => {
+              trigger.textContent = item.textContent;
+              trigger.dataset.value = item.dataset.value;
+              list.remove();
+            });
+          }
+          document.body.appendChild(list);
+        });
+      })();
+
+      // Shadow DOM 字段。
+      (function mountShadow() {
+        const host = document.getElementById('shadowHost');
+        const root = host.attachShadow({ mode: 'open' });
+        root.innerHTML =
+          '<label for="shadowSummary" style="display:block;margin-top:12px;font-size:13px">个人简介</label>' +
+          '<input id="shadowSummary" name="shadowSummary" style="width:100%;height:34px;padding:0 8px;border:1px solid #cbd5e1;border-radius:6px" />';
+      })();
+    </script>
+  </body>
+</html>

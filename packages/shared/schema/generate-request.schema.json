@@ -1,0 +1,145 @@
+{
+  "$id": "https://jobpilot.local/schema/generate-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "task": {
+      "type": "string",
+      "enum": [
+        "project_intro",
+        "research_intro",
+        "self_evaluation",
+        "motivation",
+        "job_question_answer",
+        "cover_letter_snippet"
+      ]
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "maxChars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "language": {
+          "type": "string",
+          "const": "zh-CN"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "professional",
+            "concise",
+            "warm"
+          ]
+        }
+      },
+      "required": [
+        "maxChars",
+        "language",
+        "tone"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "minItems": 1,
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidenceId": {
+            "type": "string",
+            "pattern": "^ev_[a-z0-9]{4,24}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "education",
+              "work",
+              "project",
+              "skill",
+              "certificate",
+              "award",
+              "jobIntent",
+              "qa"
+            ]
+          },
+          "tags": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "charCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 300
+          }
+        },
+        "required": [
+          "evidenceId",
+          "text",
+          "kind",
+          "tags",
+          "charCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "profileMeta": {
+      "type": "object",
+      "properties": {
+        "degree": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "major": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 80
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "degree",
+        "major"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "task",
+    "question",
+    "constraints",
+    "evidence",
+    "profileMeta"
+  ],
+  "additionalProperties": false
+}

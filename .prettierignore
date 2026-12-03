@@ -1,0 +1,12 @@
+node_modules
+.output
+.wxt
+dist
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+packages/shared/schema
+apps/extension/.wxt
+
+release

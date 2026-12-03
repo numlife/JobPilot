@@ -1,0 +1,65 @@
+{
+  "$id": "https://jobpilot.local/schema/generate-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "usedEvidenceIds": {
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^ev_[a-z0-9]{4,24}$"
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "flags": {
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "NEEDS_REVIEW",
+          "TRUNCATED",
+          "TEMPLATE_FALLBACK"
+        ]
+      }
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "promptTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "completionTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "promptTokens",
+        "completionTokens"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "text",
+    "usedEvidenceIds",
+    "confidence",
+    "flags",
+    "usage"
+  ],
+  "additionalProperties": false
+}

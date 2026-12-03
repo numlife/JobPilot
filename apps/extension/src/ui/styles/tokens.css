@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+@source '../../entrypoints/**/*.{html,tsx,ts}';
+@source '../../**/*.{ts,tsx}';
+
+@theme {
+  --font-sans:
+    'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-jp-primary: #2563eb;
+  --color-jp-primary-hover: #1d4ed8;
+  --color-jp-primary-soft: #eff6ff;
+  --color-jp-bg: #f8fafc;
+  --color-jp-surface: #ffffff;
+  --color-jp-border: #e2e8f0;
+  --color-jp-text: #0f172a;
+  --color-jp-muted: #64748b;
+  --color-jp-success: #059669;
+  --color-jp-warning: #d97706;
+  --color-jp-danger: #dc2626;
+
+  --radius-jp-card: 12px;
+  --radius-jp-control: 8px;
+
+  --shadow-jp-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 12px rgb(15 23 42 / 0.04);
+}

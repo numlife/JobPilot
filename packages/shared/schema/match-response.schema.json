@@ -1,0 +1,150 @@
+{
+  "$id": "https://jobpilot.local/schema/match-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "matches": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fieldId": {
+            "type": "string",
+            "pattern": "^f_[a-z0-9]{4,32}$"
+          },
+          "evidenceId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^ev_[a-z0-9]{4,24}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "EXACT_LABEL",
+              "SEMANTIC",
+              "CONTEXT",
+              "HISTORY",
+              "NONE"
+            ]
+          },
+          "alternates": {
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "evidenceId": {
+                  "type": "string",
+                  "pattern": "^ev_[a-z0-9]{4,24}$"
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "evidenceId",
+                "confidence"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "fieldId",
+          "evidenceId",
+          "confidence",
+          "reasonCode",
+          "alternates"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unmatched": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fieldId": {
+            "type": "string",
+            "pattern": "^f_[a-z0-9]{4,32}$"
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "NO_EVIDENCE",
+              "TYPE_MISMATCH",
+              "AMBIGUOUS",
+              "NO_CANDIDATE"
+            ]
+          }
+        },
+        "required": [
+          "fieldId",
+          "reasonCode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "model": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "provider": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "promptTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "completionTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "promptTokens",
+        "completionTokens"
+      ],
+      "additionalProperties": false
+    },
+    "degraded": {
+      "type": "boolean"
+    },
+    "traceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    }
+  },
+  "required": [
+    "matches",
+    "unmatched",
+    "model",
+    "provider",
+    "usage",
+    "degraded",
+    "traceId"
+  ],
+  "additionalProperties": false
+}

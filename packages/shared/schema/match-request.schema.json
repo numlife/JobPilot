@@ -1,0 +1,275 @@
+{
+  "$id": "https://jobpilot.local/schema/match-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "locale": {
+      "type": "string",
+      "const": "zh-CN"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "form",
+        "questionnaire"
+      ]
+    },
+    "fields": {
+      "minItems": 1,
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fieldId": {
+            "type": "string",
+            "pattern": "^f_[a-z0-9]{4,32}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "control": {
+            "type": "string",
+            "enum": [
+              "text",
+              "textarea",
+              "select",
+              "radio",
+              "checkbox",
+              "date",
+              "contenteditable",
+              "custom-select"
+            ]
+          },
+          "inputType": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "nameHint": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "labelSource": {
+            "type": "string",
+            "enum": [
+              "label",
+              "aria",
+              "placeholder",
+              "nearby",
+              "name",
+              "fallback"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "maxLength": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 20000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "options": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "context": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "autocomplete": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 60
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "constraints": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "pattern",
+              "min",
+              "max"
+            ],
+            "additionalProperties": false
+          },
+          "hasValue": {
+            "type": "boolean"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "fieldId",
+          "label",
+          "control",
+          "required",
+          "maxLength",
+          "options",
+          "section",
+          "context",
+          "autocomplete",
+          "constraints",
+          "hasValue",
+          "index"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidenceId": {
+            "type": "string",
+            "pattern": "^ev_[a-z0-9]{4,24}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "education",
+              "work",
+              "project",
+              "skill",
+              "certificate",
+              "award",
+              "jobIntent",
+              "qa"
+            ]
+          },
+          "tags": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "charCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 300
+          }
+        },
+        "required": [
+          "evidenceId",
+          "text",
+          "kind",
+          "tags",
+          "charCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "maxSuggestionsPerField": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "allowCompose": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "maxSuggestionsPerField",
+        "allowCompose"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "locale",
+    "mode",
+    "fields",
+    "evidence",
+    "options"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>JobPilot 扫描测试页</title>
+    <style>
+      body {
+        margin: 24px;
+        font-family: system-ui, sans-serif;
+        color: #0f172a;
+      }
+      form {
+        max-width: 720px;
+      }
+      label {
+        display: block;
+        margin-top: 12px;
+        font-size: 13px;
+      }
+      input,
+      select,
+      textarea {
+        margin-top: 4px;
+        width: 260px;
+        padding: 6px 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+      }
+      fieldset {
+        margin-top: 14px;
+        padding: 10px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+      }
+      fieldset label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-right: 16px;
+      }
+      fieldset input {
+        width: auto;
+        margin: 0;
+      }
+      .combobox {
+        width: 260px;
+        padding: 7px 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #fff;
+      }
+      .editable {
+        width: 420px;
+        min-height: 48px;
+        padding: 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>网申表单（扫描测试）</h1>
+    <form>
+      <h2>基本信息</h2>
+      <div>
+        <label for="fullName">姓名</label>
+        <input id="fullName" name="fullName" required maxlength="20" autocomplete="name" />
+      </div>
+      <div>
+        <label for="phone">手机号</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" />
+      </div>
+      <div>
+        <label for="email">邮箱</label>
+        <input id="email" name="email" type="email" autocomplete="email" />
+      </div>
+      <div>
+        <label for="birthDate">出生日期</label>
+        <input id="birthDate" name="birthDate" type="date" />
+      </div>
+      <div>
+        <label for="degree">最高学历</label>
+        <select id="degree" name="degree">
+          <option value="">请选择</option>
+          <option value="bachelor">本科</option>
+          <option value="master">硕士</option>
+          <option value="phd">博士</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend>性别</legend>
+        <label><input type="radio" name="gender" value="male" />男</label>
+        <label><input type="radio" name="gender" value="female" />女</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>到岗时间</legend>
+        <label><input type="checkbox" name="arrival" value="now" />立即</label>
+        <label><input type="checkbox" name="arrival" value="month" />一个月内</label>
+      </fieldset>
+
+      <h2>补充信息</h2>
+      <div>
+        <label for="intro">自我评价</label>
+        <textarea id="intro" name="intro" maxlength="300"></textarea>
+      </div>
+      <div id="highlights" class="editable" contenteditable="true" aria-label="项目亮点"></div>
+      <div role="combobox" class="combobox" aria-label="期望城市" tabindex="0">请选择城市</div>
+      <div id="shadow-host"></div>
+
+      <h2>安全字段</h2>
+      <div>
+        <label for="password">登录密码</label>
+        <input id="password" name="password" type="password" />
+      </div>
+      <div>
+        <label for="captcha">图形验证码</label>
+        <input id="captcha" name="captcha" />
+      </div>
+      <div>
+        <label for="otp">短信验证码</label>
+        <input id="otp" name="otp" autocomplete="one-time-code" />
+      </div>
+      <div hidden>
+        <label for="hiddenField">隐藏字段</label>
+        <input id="hiddenField" name="hiddenField" />
+      </div>
+      <div>
+        <label for="disabledField">禁用字段</label>
+        <input id="disabledField" name="disabledField" disabled />
+      </div>
+    </form>
+
+    <script>
+      const host = document.getElementById('shadow-host');
+      const root = host.attachShadow({ mode: 'open' });
+      root.innerHTML = `
+        <label for="shadowInput" style="display:block;margin-top:12px;font-size:13px">影子字段</label>
+        <input id="shadowInput" name="shadowInput" style="margin-top:4px;width:260px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px" />
+      `;
+    </script>
+  </body>
+</html>

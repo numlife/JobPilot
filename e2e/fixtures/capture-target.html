@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <title>示例公司 B 空白网申</title>
+  <style>
+    body {
+      font: 16px sans-serif;
+      padding: 24px;
+    }
+    label {
+      display: block;
+      margin: 12px;
+    }
+    input,
+    select {
+      padding: 6px;
+    }
+  </style>
+  <form
+    onsubmit="
+      event.preventDefault();
+      window.captureSubmits += 1;
+    "
+  >
+    <h2>基本信息</h2>
+    <label>申请人姓名<input id="targetName" autocomplete="name" /></label>
+    <label>联系电话<input id="targetPhone" /></label>
+    <label>电子邮件<input id="targetEmail" type="email" /></label>
+    <fieldset>
+      <legend>性别</legend>
+      <label><input type="radio" name="gender" value="b-f" />女</label
+      ><label><input type="radio" name="gender" value="b-m" />男</label>
+    </fieldset>
+    <fieldset>
+      <legend>教育经历</legend>
+      <label
+        >最高学历<select id="targetDegree">
+          <option value="">请选择</option>
+          <option value="b-master">硕士</option>
+        </select></label
+      >
+      <label>毕业院校<input id="targetSchool" /></label>
+    </fieldset>
+    <label>密码<input id="targetPassword" type="password" /></label>
+    <label>验证码<input id="targetCode" name="captcha" /></label>
+    <button type="submit">提交</button>
+  </form>
+  <script>
+    window.captureSubmits = 0;
+  </script>
+</html>

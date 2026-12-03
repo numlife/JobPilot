@@ -1,0 +1,58 @@
+{
+  "$id": "https://jobpilot.local/schema/api-error.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "E_INVALID_REQUEST",
+            "E_TOKEN_INVALID",
+            "E_FORBIDDEN_ORIGIN",
+            "E_NOT_FOUND",
+            "E_PAYLOAD_TOO_LARGE",
+            "E_RATE_LIMITED",
+            "E_AI_OFFLINE",
+            "E_AI_TIMEOUT",
+            "E_AI_INVALID_OUTPUT",
+            "E_NO_EVIDENCE",
+            "E_INTERNAL"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "traceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "details": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "additionalProperties": false
+}
